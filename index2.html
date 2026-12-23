@@ -335,4 +335,53 @@
     }
 
     switchArea.addEventListener('click', toggleDrain);
-    toggleBtn.addEventListener('click', toggleDrain
+    toggleBtn.addEventListener('click', toggleDrain);
+    <script>
+  (function () {
+    const switchArea = document.getElementById('switchArea');
+    const sliderKnob = document.getElementById('sliderKnob');
+    const knobLabel = document.getElementById('knobLabel');
+    const waterFill = document.getElementById('waterFill');
+    const waterStream = document.getElementById('waterStream');
+    const statusBadge = document.getElementById('statusBadge');
+    const statusText = document.getElementById('statusText');
+    const toggleBtn = document.getElementById('toggleBtn');
+
+    if (!switchArea || !toggleBtn) return;
+
+    let isOpen = false;
+    let lastFire = 0;
+
+    function setDrainState(open) {
+      isOpen = open;
+      sliderKnob?.classList.toggle('open', isOpen);
+      waterFill?.classList.toggle('flowing', isOpen);
+      waterStream?.classList.toggle('flowing', isOpen);
+      statusBadge?.classList.toggle('open', isOpen);
+      toggleBtn.classList.toggle('open', isOpen);
+
+      if (knobLabel) knobLabel.textContent = isOpen ? 'เปิด' : 'ปิด';
+      if (statusText) {
+        statusText.textContent = isOpen
+          ? 'สถานะ: กำลังระบายน้ำ'
+          : 'สถานะ: ปิดการระบายน้ำ';
+      }
+      toggleBtn.textContent = isOpen
+        ? 'กดเพื่อปิดการระบายน้ำ'
+        : 'กดเพื่อเปิดการระบายน้ำ';
+    }
+
+    function handleToggle(e) {
+      const now = Date.now();
+      if (now - lastFire < 250) return;
+      lastFire = now;
+      if (e) e.preventDefault();
+      setDrainState(!isOpen);
+    }
+
+    switchArea.addEventListener('pointerup', handleToggle);
+    switchArea.addEventListener('click', handleToggle);
+    toggleBtn.addEventListener('click', handleToggle);
+  })();
+</script>
+
